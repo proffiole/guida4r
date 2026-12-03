@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Guida delle 4 R – Flipbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#e9e0cf;--desk2:#f6f0e4;--ink:#24302a;--mut:#526159;--b:#2b5c47;--s:#4b7f63;--ss:#e9f3ed;--a:#c47a27;--as:#fdf2e3;--c:#2c6f91;--cs:#e7f2f8;--t:#b8563c;--ts:#fcece7;--ln:#dfd4c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#1d2420;--desk2:#2a332d}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 50% 30%,var(--desk2),var(--desk));overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px}
+.btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--ln);background:#fffdf8;color:var(--ink);font:700 13px inherit;font-family:inherit;cursor:pointer}
+.btn:hover{background:#f3ead8}.btn.p{background:var(--b);border-color:var(--b);color:#fff}.btn:disabled{opacity:.4}
+select.btn{max-width:220px}
+#stage{position:relative;width:100%;margin-top:6px}
+#bk{position:absolute;left:50%;top:0;width:880px;height:600px;margin-left:-440px;transform-origin:50% 0;perspective:2600px;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.lf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.lf.fl{transform:rotateY(-180deg)}
+.f{position:absolute;inset:0;background:#fffdf8;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 10px 30px rgba(36,48,42,.2)}
+.f.bk{transform:rotateY(180deg)}
+.f.fr{border-radius:0 12px 12px 0}.f.bk{border-radius:12px 0 0 12px}
+.f::before{content:"";position:absolute;top:0;bottom:0;width:36px;pointer-events:none;z-index:4}
+.f.fr::before{left:0;background:linear-gradient(90deg,rgba(60,50,30,.22),transparent)}
+.f.bk::before{right:0;background:linear-gradient(270deg,rgba(60,50,30,.22),transparent)}
+.f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.15) 55%,transparent);opacity:0;pointer-events:none;z-index:5}
+.lf.turn .f::after{animation:sh .9s}@keyframes sh{50%{opacity:1}}
+.cn{position:absolute;bottom:0;width:48px;height:48px;z-index:6;cursor:pointer;transition:.2s;background:linear-gradient(135deg,transparent 50%,#d8cbb0 50%,#fff 100%);box-shadow:-2px -2px 6px rgba(0,0,0,.1)}
+.cn:hover{width:70px;height:70px}.fr .cn{right:0}.bk .cn{left:0;transform-origin:left bottom;scale:-1 1}
+.pg{padding:26px 28px 34px;height:100%;font-size:12.5px;line-height:1.5;overflow:hidden}
+.fr .pg{padding-left:38px}.bk .pg{padding-right:38px}
+.bd{display:inline-block;padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.pg h2{font-size:21px;line-height:1.2;margin:10px 0 8px}.pg p{margin:0 0 9px}
+.cd{border:1.5px solid var(--ln);background:#faf5ea;border-radius:10px;padding:8px 11px;margin-bottom:7px}.cd b{font-family:Fraunces,serif;font-size:13px}.cd span{display:block;color:var(--mut);font-size:12px}
+.fam{border-left:4px solid;border-radius:10px;padding:9px 12px;margin-top:8px}.fam b{font-family:Fraunces,serif;font-size:13px}.fam ul{margin:4px 0 0;padding-left:16px;font-size:11.5px}.fam li{margin-bottom:3px}
+.num{position:absolute;bottom:10px;font-size:11px;font-weight:700;color:var(--mut)}.fr .num{right:60px}.bk .num{left:60px}
+.cov{height:100%;background:linear-gradient(150deg,#2b5c47,#4b7f63);color:#fffdf8;padding:44px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;align-items:center}
+.cov h1{font-size:40px;line-height:1.1}.cov h1 i{color:#f2be5c;font-style:normal}.cov .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}.cov .ch div{background:rgba(255,255,255,.15);border-radius:10px;padding:8px;font-weight:700;font-size:13px}
+.q{margin-bottom:8px}.q p{font:600 12px Fraunces,serif;margin:0 0 4px}.q .o{display:flex;flex-wrap:wrap;gap:5px}
+.ob{padding:4px 9px;border-radius:8px;border:1.5px solid var(--ln);background:#fff;font:600 11px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.ob.ok{background:#dff2e6;border-color:var(--b);color:var(--b)}.ob.ko{background:#fbe4de;border-color:var(--t);color:#8f3620}
+.ex{font-size:11px;margin-top:3px;color:var(--mut)}
+.sr{border:1px solid var(--ln);border-radius:8px;padding:6px 9px;margin-bottom:7px;background:#faf5ea}.sr b{font-size:12px;display:block;margin-bottom:4px}
+.ck{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--ln);background:#faf5ea;border-radius:8px;padding:7px 9px;margin-bottom:6px;cursor:pointer;font-size:12px}
+.pb{height:10px;background:#e7decb;border-radius:9px;overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--s),var(--b));transition:width .3s}
+.in{width:100%;padding:7px 9px;border-radius:8px;border:1.5px solid #c9d9cf;font:600 12px inherit;font-family:inherit;margin:2px 0 7px}
+.lb{font-size:11px;font-weight:800;color:var(--b)}
+#ps{display:none}
+@media print{body>*:not(#ps){display:none!important}#ps{display:block;padding:24px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="btn" id="pv">←</button>
+  <select class="btn" id="ix" aria-label="Indice"></select>
+  <button class="btn" id="nx">→</button>
+  <button class="btn" id="au">🔊 Ascolta</button>
+  <button class="btn p" id="pr">🖨️ Stampa Patto</button>
+  <span id="pn" style="font-size:12px;font-weight:700"></span>
+</div>
+<div id="stage"><div id="bk"></div></div>
+
+<div id="ps">
+  <h1 style="color:#2b5c47">Promemoria e Patto delle 4 R</h1>
+  <ul><li><b>Ridurre:</b> evitare sprechi di acqua, luce e imballaggi.</li><li><b>Riusare:</b> borracce, borse, riparazioni e scambi.</li><li><b>Riciclare:</b> differenziare seguendo le regole del Comune.</li><li><b>Rispettare:</b> cibo, spazi comuni e natura.</li></ul>
+  <div style="border:2px dashed #4b7f63;padding:16px;border-radius:10px">
+    <h2>Il Nostro Patto delle 4 R</h2>
+    <p><b>Alunno/a:</b> <span id="o1"></span></p><p><b>Impegno condiviso:</b> <span id="o2"></span></p><p><b>Firme:</b> <span id="o3"></span></p>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const chap=(c,sc,bd,t,intro,cards,fam)=>`<div class="pg"><span class="bd" style="background:var(--${sc});color:var(--${c})">${bd}</span><h2 style="color:var(--${c})">${t}</h2><p>${intro}</p>${cards.map(x=>`<div class="cd"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}<div class="fam" style="background:var(--${sc});border-color:var(--${c})"><b>🏡 A casa con la famiglia</b><ul>${fam.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+const pages=[
+`<div class="cov"><span style="font-size:11px;font-weight:800;letter-spacing:1px">EDUCAZIONE CIVICA · 5ª PRIMARIA E FAMIGLIE</span><div style="font-size:70px">🌍</div><h1>La Guida delle <i>4 R</i></h1><p style="font-size:13px;line-height:1.5">Un viaggio pratico per proteggere l’ambiente, ridurre gli sprechi e diventare cittadini attivi.</p><div class="ch"><div>💧 Ridurre</div><div>🔄 Riusare</div><div>♻️ Riciclare</div><div>🌱 Rispettare</div></div><small>Sfoglia: clicca l’angolo, trascina o usa le frecce</small></div>`,
+chap('b','ss','Introduzione','Perché le 4 R sono Educazione Civica?','Essere cittadini significa anche <b>prendersi cura della comunità e dell’ambiente</b>. Le 4 R trasformano i grandi obiettivi in scelte di ogni giorno.',[['📜 La Costituzione','L’articolo 9 tutela ambiente e biodiversità, anche per le generazioni future.'],['🎯 Agenda 2030','Obiettivi globali che diventano gesti: zaino, casa, tempo libero.'],['🤝 Scuola + Famiglia','Le buone abitudini crescono quando camminano insieme.']],['Parlate a tavola di cosa significa “spreco”.','Date a ognuno un piccolo incarico (luci, borraccia, differenziata).','L’esempio degli adulti conta più delle parole.']),
+chap('c','cs','Prima R · Prevenire','1. Ridurre: il rifiuto migliore è quello che non nasce','Ridurre viene prima di tutto: ogni oggetto richiede acqua, energia e materie prime.',[['💧 Acqua preziosa','Chiudi il rubinetto mentre ti insaponi o lavi i denti.'],['💡 Luce ed energia','Spegni lampade e schermi quando non servono.'],['📦 Meno imballaggi','Scegli frutta fresca e confezioni essenziali.']],['Usate acqua del rubinetto o una caraffa.','Controllate dispensa e frigo prima di fare la lista della spesa.','Preferite detersivi con ricarica.']),
+chap('a','as','Seconda R · Seconda vita','2. Riusare: dare nuova vita prima di buttare','Prima di gettare qualcosa, chiediamoci se può essere riparato, regalato o reinventato.',[['🥤 Borracce e contenitori','Una borraccia lavabile accompagna scuola, palestra e gite.'],['🛠️ Riparare e scambiare','Un bottone ricucito o un libro scambiato valgono più di un acquisto.'],['🎨 Riuso creativo','Vasetti e cartoncini diventano portapenne e lavoretti.']],['Tenete borse in tela sempre pronte.','Create una scatola dei doni e degli scambi.','Usate il retro dei fogli stampati.']),
+chap('b','ss','Terza R · Differenziata','3. Riciclare: separare bene per trasformare','Dalla carta nasce nuova carta, dal vetro nuovo vetro, dall’organico compost.',[['📄 Carta e cartone','Puliti e piegati. Mai carta unta di cibo.'],['🧴 Plastica, metalli, vetro','Svuota e schiaccia; segui le regole locali per i tappi.'],['🌿 Organico e speciali','Bucce nell’umido; pile, farmaci ed elettronica nei punti dedicati.']],['Leggete le etichette e le regole del Comune.','Schiacciate bottiglie e cartoni per fare spazio.','I rifiuti pericolosi hanno percorsi dedicati.']),
+chap('t','ts','Quarta R · Cura e cittadinanza','4. Rispettare: la cura che unisce tutte le regole','Rispettare significa valorizzare gli spazi condivisi, il cibo, le persone e gli esseri viventi.',[['🏫 Spazi comuni','Aula, cortile e parchi sono di tutti: lasciarli puliti è civiltà.'],['🍽️ Rispetto del cibo','Prendi la giusta porzione ed evita gli sprechi.'],['🐾 Natura','Un rifiuto a terra può ferire gli animali e inquinare il suolo.']],['Andate a piedi o in bici quando possibile.','Portate via tutto ciò che portate a un picnic.','Parlate di come rendere il quartiere più accogliente.']),
+`<div class="pg"><span class="bd" style="background:var(--cs);color:var(--c)">Quiz interattivo</span><h2 style="color:var(--c)">Quanto conosci le 4 R?</h2><div id="qz"></div><div style="display:flex;gap:8px;align-items:center"><b id="sc" style="color:var(--b)">Punteggio: 0 / 5</b><button class="btn" id="rq" style="padding:4px 9px">↻</button></div></div>`,
+`<div class="pg"><span class="bd" style="background:var(--as);color:var(--a)">Gioco</span><h2 style="color:var(--a)">♻️ Dove lo butto?</h2><p>Tocca il contenitore giusto:</p><div id="sg"></div></div>`,
+`<div class="pg"><span class="bd" style="background:var(--as);color:var(--a)">Sfida in famiglia</span><h2 style="color:var(--a)">🏡 Sfida settimanale</h2><p>Spuntate le azioni fatte questa settimana:</p><div id="cl"></div><div style="display:flex;justify-content:space-between;font-weight:800"><span>Progresso</span><span id="ct" style="color:var(--b)">0 / 6</span></div><div class="pb"><i id="cb"></i></div><p id="cm" style="color:var(--mut)"></p></div>`,
+`<div class="pg"><span class="bd" style="background:var(--ss);color:var(--b)">Promemoria</span><h2 style="color:var(--b)">Promemoria per le famiglie</h2><p>Da tenere vicino all’angolo della differenziata:</p><div class="cd" style="border-left:4px solid var(--c)"><b style="color:var(--c)">1. RIDURRE</b><span>Chiudere rubinetti e luci, merende con pochi imballaggi, lista della spesa.</span></div><div class="cd" style="border-left:4px solid var(--a)"><b style="color:var(--a)">2. RIUSARE</b><span>Borracce e borse in tela, riparare e scambiare.</span></div><div class="cd" style="border-left:4px solid var(--b)"><b style="color:var(--b)">3. RICICLARE</b><span>Separare carta, plastica/metalli, vetro e umido; svuotare e schiacciare.</span></div><div class="cd" style="border-left:4px solid var(--t)"><b style="color:var(--t)">4. RISPETTARE</b><span>Non sprecare cibo, non abbandonare rifiuti, curare l’ambiente.</span></div></div>`,
+`<div class="pg"><span class="bd" style="background:var(--ss);color:var(--b)">Patto da appendere</span><h2 style="color:var(--b)">Il Nostro Patto delle 4 R</h2><p>Compilate insieme e stampate:</p><label class="lb" for="p1">Nome e cognome dell’alunno/a</label><input class="in" id="p1" placeholder="Es. Sofia Rossi"><label class="lb" for="p2">Impegno condiviso della settimana</label><input class="in" id="p2" placeholder="Es. Usare sempre la borraccia"><label class="lb" for="p3">Firme</label><input class="in" id="p3" placeholder="Es. Sofia, Mamma, Papà"><button class="btn p" id="pp" style="width:100%;padding:11px">🖨️ Stampa Promemoria e Patto</button></div>`,
+`<div class="cov" style="background:linear-gradient(150deg,#4b7f63,#2b5c47)"><div style="font-size:60px">🌱</div><h1 style="font-size:28px">Piccoli gesti,<br>grande cura</h1><p>Ridurre · Riusare · Riciclare · Rispettare</p></div>`
+];
+const titles=['Copertina','Introduzione','Ridurre','Riusare','Riciclare','Rispettare','Quiz','Dove lo butto?','Sfida in famiglia','Promemoria','Patto delle 4 R','Retro copertina'];
+const N=pages.length/2;let f=0,showR=false;
+const bk=$('bk'),ix=$('ix');
+titles.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+t;ix.appendChild(o)});
+const leaves=[];
+for(let i=0;i<N;i++){
+  const lf=document.createElement('div');lf.className='lf';
+  [2*i,2*i+1].forEach((p,k)=>{
+    const d=document.createElement('div');d.className='f '+(k?'bk':'fr');
+    d.innerHTML=pages[p]+(p>0&&p<pages.length-1?`<span class="num">${p+1}</span>`:'')+`<div class="cn" title="${k?'Pagina precedente':'Pagina successiva'}"></div>`;
+    d.querySelector('.cn').onclick=()=>k?prev():next();
+    lf.appendChild(d)});
+  bk.appendChild(lf);leaves.push(lf)}
+const mob=()=>innerWidth<760;
+function z(){leaves.forEach((l,i)=>l.style.zIndex=i<f?i:N-i)}
+function fit(){
+  const m=mob(),s=Math.min((innerWidth-20)/(m?440:880),(innerHeight-130)/600,1.5);
+  let k=0;if(f===0)k=-.5;else if(f===N)k=.5;else if(m)k=showR?-.5:.5;
+  $('stage').style.height=600*s+'px';
+  bk.style.zoom=s;bk.style.transform=`translateX(${k*440}px)`;
+  const cur=f===0?0:f===N?2*N-1:(m?(showR?2*f:2*f-1):2*f-1);
+  ix.value=cur;$('pn').textContent=`${f===0?1:f===N?2*N:(m?cur+1:(2*f)+'–'+(2*f+1))} / ${2*N}`;
+  $('pv').disabled=cur===0&&f===0;$('nx').disabled=f===N
+}
+function flip(i,dir){const l=leaves[i];l.style.zIndex=99;l.classList.add('turn');l.classList.toggle('fl',dir>0);
+  setTimeout(()=>{z();},450);setTimeout(()=>l.classList.remove('turn'),950)}
+function next(){stop();if(mob()&&f>0&&f<N&&!showR){showR=true;fit();return}
+  if(f>=N)return;flip(f,1);f++;showR=false;fit()}
+function prev(){stop();if(mob()&&f>0&&f<N&&showR){showR=false;fit();return}
+  if(f<=0)return;f--;flip(f,-1);showR=true;fit()}
+function go(p){stop();const t=p%2?(p+1)/2:p/2;showR=p%2===0;let d=0;
+  const step=()=>{if(f<t){flip(f,1);f++}else if(f>t){f--;flip(f,-1)}else{fit();return}fit();setTimeout(step,130)};step()}
+ix.onchange=e=>go(+e.target.value);$('nx').onclick=next;$('pv').onclick=prev;
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+let sx=null;bk.addEventListener('pointerdown',e=>{sx=e.target.closest('button,input,label,select')?null:e.clientX});
+addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(d<-50)next();else if(d>50)prev()});
+addEventListener('resize',fit);z();fit();
+
+/* QUIZ */
+const Q=[['1. Quale R evita sprechi e imballaggi fin dall’inizio?',['Ridurre','Riusare','Riciclare'],0,'Ridurre è il primo passo: meno sprechi, meno rifiuti.'],
+['2. La borraccia lavabile al posto delle bottiglie usa e getta è:',['Spreco','Riuso e riduzione','Raccolta umido'],1,'Si riutilizza tante volte ed evita rifiuti.'],
+['3. Dove vanno pile scariche e piccoli elettrodomestici rotti?',['Nella carta','Nei punti di raccolta dedicati','Nell’organico'],1,'Contengono componenti da trattare in modo speciale.'],
+['4. Perché schiacciare le bottiglie e piegare i cartoni?',['Per occupare meno spazio','Per farli diventare vetro','Per non differenziarli'],0,'Meno volume = meno viaggi e bidoni più ordinati.'],
+['5. Quale gesto esprime meglio Rispettare?',['Lasciare carte nel parco','Prendere il cibo che mangi e curare gli spazi comuni','Lasciare scorrere l’acqua'],1,'Rispettare è cura del cibo, degli spazi e della natura.']];
+function quiz(){let sc=0,an=0;const box=$('qz');box.innerHTML='';
+  Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${q[0]}</p><div class="o"></div><div class="ex"></div>`;
+    const o=d.querySelector('.o'),ex=d.querySelector('.ex');
+    q[1].forEach((t,i)=>{const b=document.createElement('button');b.className='ob';b.textContent=t;
+      b.onclick=()=>{const bs=o.querySelectorAll('button');bs.forEach(x=>x.disabled=true);an++;
+        if(i===q[2]){b.classList.add('ok');sc++;ex.textContent='✓ '+q[3]}else{b.classList.add('ko');bs[q[2]].classList.add('ok');ex.textContent='✗ '+q[3]}
+        $('sc').textContent=`Punteggio: ${sc} / 5`+(an===5?(sc>=4?' · Bravissimo/a!':' · Ottimo esercizio!'):'')};
+      o.appendChild(b)});box.appendChild(d)});$('sc').textContent='Punteggio: 0 / 5'}
+$('rq').onclick=quiz;quiz();
+
+/* SMISTAMENTO */
+const S=[['📦 Scatola di cartone pulita e piegata','Carta'],['🍎 Buccia di mela e torsolo','Organico'],['🧴 Flacone di detersivo vuoto','Plastica'],['🫙 Vasetto di vetro senza tappo','Vetro'],['🥫 Lattina di alluminio','Metalli / Plastica']];
+const BN=['Carta','Plastica','Vetro','Organico','Metalli / Plastica'];
+S.forEach(s=>{const r=document.createElement('div');r.className='sr';r.innerHTML=`<b>${s[0]}</b><div class="o" style="display:flex;flex-wrap:wrap;gap:5px"></div><div class="ex"></div>`;
+  const o=r.querySelector('.o'),ex=r.querySelector('.ex');
+  BN.forEach(n=>{const b=document.createElement('button');b.className='ob';b.textContent=n;
+    b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.classList.remove('ok','ko'));
+      if(n===s[1]){b.classList.add('ok');ex.textContent='✓ Corretto!'}else{b.classList.add('ko');ex.textContent='✗ Riprova: guarda il materiale.'}};
+    o.appendChild(b)});$('sg').appendChild(r)});
+
+/* CHECKLIST */
+const T=['Acqua del rubinetto o borracce invece di bottigliette.','Borsa riutilizzabile per la spesa.','Luci e dispositivi spenti uscendo dalle stanze.','Avanzi recuperati senza sprecare cibo.','Bottiglie e cartoni svuotati e schiacciati.','Spazi comuni lasciati puliti.'];
+function upd(){const c=[...$('cl').querySelectorAll('input')],d=c.filter(x=>x.checked).length,p=Math.round(d/6*100);
+  $('cb').style.width=p+'%';$('ct').textContent=d+' / 6';
+  $('cm').textContent=d===0?'Spuntate le azioni man mano che le fate.':d<6?`Ottimo lavoro! Siete al ${p}%.`:'🎉 Missione compiuta!'}
+T.forEach(t=>{const l=document.createElement('label');l.className='ck';l.innerHTML=`<input type="checkbox"><span>${t}</span>`;l.querySelector('input').onchange=upd;$('cl').appendChild(l)});upd();
+
+/* AUDIO */
+let sp=false;const au=$('au');
+function stop(){if('speechSynthesis' in window)speechSynthesis.cancel();sp=false;au.textContent='🔊 Ascolta'}
+au.onclick=()=>{if(!('speechSynthesis' in window)){au.textContent='Non supportato';return}
+  if(sp){stop();return}
+  const idx=f===0?[0]:f===N?[2*N-1]:mob()?[showR?2*f:2*f-1]:[2*f-1,2*f];
+  const txt=idx.map(i=>{const d=document.createElement('div');d.innerHTML=pages[i];d.querySelectorAll('button,input,select').forEach(e=>e.remove());return d.textContent}).join(' ').replace(/\s+/g,' ');
+  const u=new SpeechSynthesisUtterance(txt);u.lang='it-IT';u.rate=.96;u.onend=u.onerror=stop;sp=true;au.textContent='⏹️ Ferma';speechSynthesis.speak(u)};
+
+/* STAMPA */
+function pr(){const g=id=>$(id)?$(id).value.trim():'';
+  $('o1').textContent=g('p1')||'_______________________';$('o2').textContent=g('p2')||'_______________________________';$('o3').textContent=g('p3')||'_______________________________';print()}
+$('pr').onclick=pr;$('pp').onclick=pr;
+})();
+</script>
+</body>
+</html>
